@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ElectroMart - Electronics Shopping Portal</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- NAVIGATION BAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="#">ElectroMart.</a>
+
+        <button class="navbar-toggler" type="button"
+        data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarMenu">
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+                <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="#products">Products</a></li>
+                <li class="nav-item"><a class="nav-link" href="#categories">Categories</a></li>
+                <li class="nav-item">
+                    <button class="btn btn-primary ms-lg-3 mt-2 mt-lg-0"
+                    onclick="openCart()">
+                        🛒 Cart (<span id="cartCount">0</span>)
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+    <div class="container">
+        <h1>Upgrade Your Life With<br>
+            <span>Smart Technology</span>
+        </h1>
+
+        <p>Discover, Compare and Shop Your Favourite Electronics.</p>
+
+        <a href="#products" class="btn btn-primary btn-lg mt-3">
+            Shop Now
+        </a>
+    </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="container py-5" id="categories">
+    <h2 class="text-center mb-4">Shop By Category</h2>
+
+    <div class="d-flex justify-content-center flex-wrap gap-3">
+        <button class="btn btn-outline-primary"
+        onclick="filterCategory('All')">All</button>
+
+        <button class="btn btn-outline-primary"
+        onclick="filterCategory('Mobiles')">Mobiles</button>
+
+        <button class="btn btn-outline-primary"
+        onclick="filterCategory('Laptops')">Laptops</button>
+
+        <button class="btn btn-outline-primary"
+        onclick="filterCategory('Accessories')">Accessories</button>
+
+        <button class="btn btn-outline-primary"
+        onclick="filterCategory('Smart Watches')">Smart Watches</button>
+    </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="container py-4" id="products">
+
+    <h2 class="text-center mb-4">Our Electronic Products</h2>
+
+    <div class="row mb-4 g-3">
+        <div class="col-md-8">
+            <input type="text" id="searchInput"
+            class="form-control"
+            placeholder="Search for electronics..."
+            oninput="displayProducts()">
+        </div>
+
+        <div class="col-md-4">
+            <select class="form-select" id="sortSelect"
+            onchange="displayProducts()">
+                <option value="default">Sort Products</option>
+                <option value="low">Price: Low to High</option>
+                <option value="high">Price: High to Low</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="row g-4" id="productList"></div>
+
+</section>
+
+<!-- COMPARISON -->
+<section class="container py-5 text-center">
+    <h2>Compare Products</h2>
+    <p class="text-muted">
+        Compare prices and specifications before purchasing.
+    </p>
+
+    <button class="btn btn-success"
+    onclick="compareProducts()">
+        Compare Selected Products
+    </button>
+
+    <div id="comparisonResult" class="mt-4"></div>
+</section>
+
+<!-- CART MODAL -->
+<div class="modal fade" id="cartModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">My Shopping Cart</h5>
+                <button class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body" id="cartItems"></div>
+
+            <div class="modal-footer d-block">
+                <h5 id="cartTotal">Total: ₹0</h5>
+                <button class="btn btn-primary w-100 mt-2"
+                onclick="checkout()">
+                    Proceed to Checkout
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="bg-dark text-white text-center p-4 mt-5">
+    <h4>ElectroMart.</h4>
+    <p>Your One-Stop Electronics Shopping Portal</p>
+    <p class="mb-0">© 2026 ElectroMart. All Rights Reserved.</p>
+</footer>
+
+<!-- Bootstrap JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Supabase JavaScript Library -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- Custom JavaScript -->
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+
+/* GENERAL STYLING */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f6fa;
+    color: #222;
+    margin: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+.navbar-brand {
+    font-size: 26px;
+    color: #8b9cff !important;
+}
+
+/* HERO SECTION */
+.hero {
+    min-height: 380px;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(120deg, #101b3c, #4940a3);
+    color: white;
+    padding: 70px 0;
+}
+
+.hero h1 {
+    font-size: 46px;
+    font-weight: bold;
+}
+
+.hero h1 span {
+    color: #a9b8ff;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-top: 20px;
+}
+
+/* PRODUCT CARDS */
+.product-card {
+    background: white;
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+    height: 100%;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.14);
+}
+
+.product-image {
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eceeff;
+    font-size: 75px;
+}
+
+.card-body {
+    padding: 20px;
+}
+
+.price {
+    color: #493db3;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.product-card button {
+    margin-top: 7px;
+}
+
+/* CATEGORY BUTTONS */
+.btn-outline-primary {
+    border-radius: 20px;
+    padding: 10px 20px;
+}
+
+/* COMPARISON */
+#comparisonResult {
+    overflow-x: auto;
+}
+
+.compare-table {
+    min-width: 400px;
+}
+
+/* FOOTER */
+footer {
+    background: #15192e !important;
+}
+
+/* MOBILE RESPONSIVENESS */
+@media (max-width: 600px) {
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .hero {
+        min-height: 320px;
+        padding: 50px 0;
+    }
+}
